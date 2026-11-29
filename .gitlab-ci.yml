@@ -1,0 +1,17 @@
+stages:
+  - validate
+  - build
+
+validate_website:
+  stage: validate
+  image: alpine:latest
+  script:
+    - test -s app/index.html
+    - grep -q "<title>" app/index.html
+    - echo "Website validation successful!"
+
+build_website:
+  stage: build
+  image: alpine:latest
+  script:
+    - echo "DevFlow website build completed."
